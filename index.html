@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StarCare Pharmacy: Demonstration Prototype</title>
+<meta name="description" content="Demonstration prototype of the proposed StarCare Pharmacy app. Fictional data. Not a live pharmacy system.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StarCare Pharmacy: Demonstration Prototype">
+<meta property="og:description" content="Demonstration prototype of the proposed StarCare Pharmacy app. Fictional data. Not a live pharmacy system.">
+<meta property="og:image" content="assets/og-image.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Merriweather:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --leaf:#2A991D;
+  --forest:#2D5F3E;
+  --forest-press:#234A31;
+  --teal:#5BB5A2;
+  --gold:#D4913C;
+  --alert:#E74C3C;
+  --surface:#F9F7F5;
+  --raised:#FFFFFF;
+  --ink:#1A1A1A;
+  --ink-2:#6B6B6B;
+  --line:#E5E1DC;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --r1:4px; --r2:8px; --r3:999px;
+  --serif:"Merriweather",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; padding-top:30px;
+  background:var(--surface); color:var(--ink);
+  font:400 16px/1.5 var(--sans);
+}
+:focus-visible{outline:2px solid var(--forest); outline-offset:2px}
+.banner{
+  position:fixed; inset:0 0 auto 0; z-index:50;
+  background:var(--gold); color:var(--ink);
+  font:500 12px/1.4 var(--sans); text-align:center;
+  padding:6px 12px;
+}
+main{padding:var(--s4) var(--s4) 96px}
+.wrap{max-width:480px;margin:0 auto}
+.hdr{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s4);background:var(--raised);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3) var(--s4)}
+.hdr img{height:28px;width:auto;display:block}
+.hdr h1{
+  margin:0; font:700 24px/1.2 var(--serif); color:var(--forest);
+}
+.hdr h1:focus-visible{outline:2px solid var(--forest); outline-offset:4px}
+.greet{margin:0 0 var(--s4); font:700 24px/1.25 var(--serif); color:var(--ink)}
+.card{
+  background:var(--raised); border:1px solid var(--line); border-radius:var(--r2);
+  padding:var(--s4); margin-bottom:var(--s4);
+}
+.card.club{border-left:4px solid var(--gold)}
+.card.refill{border-left:4px solid var(--forest)}
+.card h2{margin:0 0 var(--s2); font:600 20px/1.2 var(--serif); color:var(--forest)}
+.card p{margin:0 0 var(--s3); color:var(--ink-2); font:400 14px/1.5 var(--sans)}
+.card p:last-child{margin-bottom:0}
+.kicker{margin:0 0 var(--s2); font:500 12px/1.4 var(--sans); letter-spacing:.02em; color:var(--ink-2); text-transform:none}
+.rowlist{list-style:none;margin:0;padding:0}
+.rowlist li{
+  display:flex;align-items:center;gap:var(--s3);
+  padding:var(--s3) 0; border-bottom:1px solid var(--line);
+}
+.rowlist li:last-child{border-bottom:none}
+.rowlist .grow{flex:1;min-width:0}
+.rowlist .name{font:500 16px/1.4 var(--sans); color:var(--ink)}
+.rowlist .sub{font:400 12px/1.4 var(--sans); color:var(--ink-2)}
+.chip{
+  display:inline-block; border-radius:var(--r3); padding:2px 10px;
+  font:500 12px/1.6 var(--sans); white-space:nowrap;
+}
+.chip-forest{background:var(--forest); color:#FFFFFF}
+.chip-teal{background:var(--teal); color:var(--ink)}
+.chip-alert{border:1px solid var(--alert); color:var(--ink); background:transparent}
+.btn{
+  font:500 16px/1 var(--sans); border:none; border-radius:var(--r2);
+  cursor:pointer; min-height:48px; padding:0 var(--s5);
+}
+.btn-primary{background:var(--forest); color:#FFFFFF; width:100%}
+.btn-primary:active{background:var(--forest-press)}
+.btn-primary:disabled{opacity:.45; cursor:not-allowed}
+.btn-text{
+  background:transparent; color:var(--forest); min-height:44px; padding:0 var(--s2);
+  text-decoration:none;
+}
+.btn-text:hover,.btn-text:focus-visible{text-decoration:underline}
+.btn-text:disabled{opacity:.45; cursor:not-allowed; text-decoration:none}
+.qa{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin-bottom:var(--s4)}
+.qa button{
+  display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);
+  background:var(--raised);border:1px solid var(--line);border-radius:var(--r2);
+  padding:var(--s3); min-height:64px; cursor:pointer; text-align:left;
+  font:500 14px/1.3 var(--sans); color:var(--ink);
+}
+.qa button:active{border-color:var(--forest)}
+.qa svg{color:var(--forest)}
+.strip{
+  display:flex;align-items:center;gap:var(--s3);width:100%;
+  background:var(--raised);border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:var(--r2);padding:var(--s3) var(--s4);margin-bottom:var(--s4);
+  cursor:pointer;text-align:left;font:400 14px/1.4 var(--sans);color:var(--ink);
+  min-height:56px;
+}
+.strip .pts{font:700 20px/1.2 var(--serif); color:var(--forest)}
+.strip .val{color:var(--ink-2); font-size:12px}
+.balance{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  background:var(--forest);border-radius:var(--r2);padding:var(--s4);
+  margin-bottom:var(--s4); color:#FFFFFF;
+}
+.balance .big{font:700 24px/1.2 var(--serif);color:#FFFFFF}
+.balance .sub{font:400 14px/1.5 var(--sans);color:#FFFFFF}
+.balance svg{color:var(--gold);flex:0 0 auto}
+.rules{list-style:none;margin:0;padding:0}
+.rules li{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  padding:var(--s2) 0; border-bottom:1px solid var(--line); font-size:14px;
+}
+.rules li:last-child{border-bottom:none}
+.rules .val{font:500 14px/1.4 var(--sans); color:var(--forest); white-space:nowrap}
+.steps{display:flex;margin:var(--s4) 0 var(--s3)}
+.step{flex:1;position:relative;text-align:center}
+.step::before{
+  content:"";position:absolute;top:5px;left:-50%;width:100%;height:2px;background:var(--line);
+}
+.step:first-child::before{display:none}
+.step .dot{
+  position:relative;width:12px;height:12px;border-radius:var(--r3);
+  margin:0 auto var(--s2);background:var(--line);
+}
+.step.done .dot{background:var(--forest)}
+.step.now .dot{background:var(--teal);box-shadow:0 0 0 4px rgba(91,181,162,.25)}
+.step .lbl{font:400 12px/1.4 var(--sans);color:var(--ink-2);padding:0 2px}
+.step.now .lbl{color:var(--ink);font-weight:500}
+.note{margin:var(--s3) 0 0;font:400 12px/1.5 var(--sans);color:var(--ink-2)}
+.disclose{
+  width:100%;background:transparent;border:none;cursor:pointer;text-align:left;
+  padding:var(--s3) 0;font:500 14px/1.4 var(--sans);color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  border-bottom:1px solid var(--line);min-height:44px;
+}
+.disclose + p{margin:var(--s2) 0 0;font:400 14px/1.5 var(--sans);color:var(--ink-2)}
+.field{margin-bottom:var(--s4)}
+.field > label,.field > .flabel{
+  display:block;font:500 14px/1.4 var(--sans);color:var(--ink);margin-bottom:var(--s2);
+}
+.field select,.field input[type=text]{
+  width:100%;min-height:48px;border:1px solid var(--line);border-radius:var(--r1);
+  background:var(--raised);color:var(--ink);font:400 16px/1.4 var(--sans);padding:0 var(--s3);
+}
+.field select:disabled{opacity:.45}
+.help{margin:var(--s2) 0 0;font:400 12px/1.5 var(--sans);color:var(--ink-2)}
+.switchrow{
+  display:flex;align-items:center;gap:var(--s3);padding:var(--s2) 0;
+}
+.switchrow .grow{flex:1}
+.switchrow .sname{font:500 14px/1.4 var(--sans)}
+.switchrow select{min-height:44px;font-size:14px;width:auto}
+.sw{
+  position:relative;width:48px;height:44px;background:transparent;
+  border:none;cursor:pointer;flex:0 0 48px;padding:0;
+}
+.sw::before{
+  content:"";position:absolute;left:0;top:8px;width:48px;height:28px;
+  border-radius:var(--r3);background:var(--line);
+}
+.sw::after{
+  content:"";position:absolute;top:10px;left:2px;width:24px;height:24px;
+  border-radius:var(--r3);background:#FFFFFF;transition:transform .15s ease;
+}
+.sw[aria-checked="true"]::before{background:var(--forest)}
+.sw[aria-checked="true"]::after{transform:translateX(20px)}
+.radios{display:flex;flex-direction:column;gap:var(--s2)}
+.radios label{display:flex;align-items:center;gap:var(--s2);min-height:44px;font-size:14px}
+.radios input{width:20px;height:20px;accent-color:var(--forest)}
+.about p{margin:0 0 var(--s3);font-size:14px;line-height:1.6}
+.rail{
+  display:none;position:fixed;top:30px;left:0;bottom:0;width:96px;z-index:40;
+  background:var(--raised);border-right:1px solid var(--line);
+  flex-direction:column;gap:var(--s1);padding:var(--s3) var(--s2);
+}
+.rail button{
+  display:flex;flex-direction:column;align-items:center;gap:var(--s1);
+  background:transparent;border:none;cursor:pointer;min-height:56px;
+  font:400 12px/1.3 var(--sans);color:var(--ink-2);border-radius:var(--r2);
+}
+.rail button[aria-current="page"]{color:var(--forest);font-weight:500}
+.rail button[aria-current="page"]::after{
+  content:"";width:24px;height:2px;background:var(--forest);margin-top:2px;
+}
+.tabbar{
+  position:fixed;inset:auto 0 0 0;z-index:40;display:flex;
+  background:var(--raised);border-top:1px solid var(--line);
+  box-shadow:0 -2px 8px rgba(26,26,26,.08);
+}
+.tabbar button{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;background:transparent;border:none;cursor:pointer;min-height:56px;
+  font:400 12px/1.3 var(--sans);color:var(--ink-2);
+}
+.tabbar button[aria-current="page"]{color:var(--forest);font-weight:500;box-shadow:inset 0 3px 0 var(--forest)}
+.backdrop{position:fixed;inset:0;background:rgba(26,26,26,.4);z-index:70;display:none}
+.sheet{
+  position:fixed;z-index:71;display:none;background:var(--raised);
+  left:0;right:0;bottom:0;border-radius:var(--r2) var(--r2) 0 0;
+  padding:var(--s5);box-shadow:0 2px 8px rgba(26,26,26,.08);
+}
+.sheet.open,.backdrop.open{display:block}
+.sheet h2{margin:0 0 var(--s2);font:600 20px/1.2 var(--serif);color:var(--forest)}
+.sheet p{margin:0 0 var(--s4);font-size:14px;color:var(--ink-2)}
+.sheet .actions{display:flex;gap:var(--s3)}
+.sheet .actions .btn{flex:1}
+.btn-ghost{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:80px;z-index:60;
+  background:var(--ink);color:#FFFFFF;border-radius:var(--r2);
+  padding:10px 16px;font:400 14px/1.4 var(--sans);display:none;max-width:90vw;
+}
+.toast.show{display:block}
+@media (min-width:768px){
+  main{margin-left:96px;padding:var(--s5) var(--s5) var(--s6)}
+  .wrap{max-width:760px}
+  .hdr img{height:32px}
+  .rail{display:flex}
+  .tabbar{display:none}
+  .toast{bottom:24px}
+  .sheet{
+    left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);
+    width:420px;border-radius:var(--r2);
+  }
+}
+@media (min-width:1024px){
+  .qa{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="banner" role="note">Demonstration prototype &middot; Simulated data</div>
+
+<nav class="rail" aria-label="Primary"></nav>
+
+<main>
+  <div class="wrap">
+    <div class="hdr">
+      <img src="assets/logo.png" alt="StarCare Pharmacy logo" width="474" height="156">
+      <h1 id="title" tabindex="-1">Home</h1>
+    </div>
+    <div id="screen"></div>
+  </div>
+</main>
+
+<nav class="tabbar" aria-label="Primary"></nav>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+var ICON = {
+  home:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
+  rx:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5"/><path d="M12 8.5v7"/></svg>',
+  truck:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h11v9H2z"/><path d="M13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>',
+  cal:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>',
+  sliders:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
+  star:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg>'
+};
+
+var NAV = [
+  {id:"home", label:"Home", icon:"home"},
+  {id:"rx", label:"Prescriptions", icon:"rx"},
+  {id:"delivery", label:"Delivery", icon:"truck"},
+  {id:"club", label:"StarClub", icon:"star"}
+];
+
+var RX = [
+  {id:"atorvastatin", name:"Atorvastatin 20mg", sub:"30-day supply", chip:"Ready for pickup", tone:"forest", refill:true},
+  {id:"sertraline", name:"Sertraline 50mg", sub:"30-day supply", chip:"Awaiting insurance approval", tone:"teal", refill:false},
+  {id:"vitamind", name:"Vitamin D3 2000 IU", sub:"90-day supply", chip:"Refill due in 12 days", tone:"teal", refill:true}
+];
+
+var state = {
+  refill:{},
+  prefs:{ text:true, call:false, email:false,
+          freqText:"3", freqCall:"3", freqEmail:"3",
+          sync:false, pickup:"None", comm:"Text" }
+};
+
+var KEY = "starcare.demo.v1";
+try {
+  var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (saved && saved.prefs) { state = saved; }
+} catch (e) { /* first run */ }
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+var scrollOffsets = {};
+var current = "home";
+var lastFocused = null;
+var booted = false;
+
+function el(id){ return document.getElementById(id); }
+
+function chip(tone, text){ return '<span class="chip chip-' + tone + '">' + text + '</span>'; }
+
+function screenHome(){
+  var actions = [
+    {go:"rx", icon:"rx", label:"Refill now"},
+    {go:"delivery", icon:"truck", label:"Track delivery"},
+    {go:"preferences", icon:"cal", label:"Pickup day"},
+    {go:"preferences", icon:"sliders", label:"Preferences"}
+  ];
+  var qa = actions.map(function(a){
+    return '<button type="button" data-nav="' + a.go + '">' + ICON[a.icon] + '<span>' + a.label + '</span></button>';
+  }).join("");
+  var ator = state.refill.atorvastatin ? chip("forest","Refill requested") : chip("forest","Ready for pickup");
+  return '' +
+    '<p class="greet">Good morning, Sam R.</p>' +
+    '<div class="card refill">' +
+      '<p class="kicker">Next refill</p>' +
+      '<h2>Atorvastatin 20mg</h2>' +
+      '<p>30-day supply &middot; due in 4 days</p>' +
+      ator +
+    '</div>' +
+    '<button type="button" class="strip" data-nav="club">' +
+      '<span class="pts">1,240</span>' +
+      '<span class="grow">StarClub points<br><span class="val">= $30.00 in rewards</span></span>' +
+      ICON.star +
+    '</button>' +
+    '<div class="qa">' + qa + '</div>';
+}
+
+function screenRx(){
+  var rows = RX.map(function(r){
+    var requested = state.refill[r.id];
+    var c = requested ? chip("forest","Refill requested") : chip(r.tone, r.chip);
+    var btn = r.refill
+      ? '<button type="button" class="btn btn-text" data-refill="' + r.id + '"' + (requested ? " disabled" : "") + '>Refill</button>'
+      : '';
+    var help = r.refill ? "" : '<p class="help">Your insurer needs 1-2 business days to approve this refill.</p>';
+    return '<li>' +
+      '<span class="grow"><span class="name">' + r.name + '</span><br><span class="sub">' + r.sub + '</span>' + help + '</span>' +
+      c + btn +
+    '</li>';
+  }).join("");
+  return '<ul class="rowlist">' + rows + '</ul>';
+}
+
+function screenDelivery(){
+  var steps = [
+    {lbl:"Processing", cls:"done"},
+    {lbl:"Ready", cls:"done"},
+    {lbl:"Out for delivery", cls:"now"},
+    {lbl:"Delivered", cls:""}
+  ].map(function(s){
+    return '<div class="step ' + s.cls + '"><span class="dot"></span><span class="lbl">' + s.lbl + '</span></div>';
+  }).join("");
+  return '' +
+    '<div class="card">' +
+      '<p class="kicker">Order #4471 &middot; 2 items &middot; Free home delivery</p>' +
+      '<div class="steps">' + steps + '</div>' +
+      '<p>Expected Tue, Dec 9</p>' +
+    '</div>' +
+    '<button type="button" class="disclose" data-expand="past" aria-expanded="false">' +
+      '<span>Order #4390 &middot; Delivered Nov 28</span><span aria-hidden="true">+</span>' +
+    '</button>' +
+    '<p id="past" hidden>#4390 &middot; 1 item &middot; Delivered Nov 28 &middot; Left at front door.</p>' +
+    '<p class="note">Delivery tracking is proposed for StarCare. CVS currently offers it.</p>';
+}
+
+function screenClub(){
+  var rules = [
+    ["In store","1 pt per $1"],
+    ["Vitamins and gift shop","2 pts per $1"],
+    ["Reward","200 pts = $5"],
+    ["Newsletter signup","+50 pts"]
+  ].map(function(r){
+    return '<li><span>' + r[0] + '</span><span class="val">' + r[1] + '</span></li>';
+  }).join("");
+  var can = 1240 >= 200;
+  return '' +
+    '<div class="balance">' +
+      '<span><span class="big">1,240</span><br><span class="sub">= $30.00 in rewards</span></span>' +
+      ICON.star +
+    '</div>' +
+    '<div class="card">' +
+      '<p class="kicker">How points are earned</p>' +
+      '<ul class="rules">' + rules + '</ul>' +
+    '</div>' +
+    '<div class="card">' +
+      '<p class="kicker">Redeem</p>' +
+      '<p>Redeem 200 points for $5 off your next fill.</p>' +
+      '<button type="button" class="btn btn-primary"' + (can ? "" : " disabled") + '>' +
+        (can ? "Redeem" : "Needs 200 pts") +
+      '</button>' +
+    '</div>';
+}
+
+function switchRow(key, name, on){
+  return '<div class="switchrow">' +
+    '<span class="grow"><span class="sname">' + name + '</span></span>' +
+    '<button type="button" class="sw" role="switch" aria-checked="' + (on ? "true" : "false") + '" data-switch="' + key + '" aria-label="' + name + '"></button>' +
+  '</div>';
+}
+
+function screenPreferences(){
+  var days = "";
+  for (var d = 1; d <= 28; d++) {
+    days += '<option value="' + d + '"' + (state.prefs.pickup == String(d) ? " selected" : "") + '>' + d + '</option>';
+  }
+  var freq = function(k, v){
+    return '<select data-pref="' + k + '" aria-label="Reminder timing"' + (state.prefs[v] ? "" : " disabled") + '>' +
+      '<option value="3"' + (state.prefs[k] === "3" ? " selected" : "") + '>3 days before</option>' +
+      '<option value="7"' + (state.prefs[k] === "7" ? " selected" : "") + '>1 week before</option>' +
+    '</select>';
+  };
+  return '' +
+    '<div class="card">' +
+      '<div class="field">' +
+        '<label for="pickup">Monthly pickup day</label>' +
+        '<select id="pickup" data-pref="pickup"><option value="None"' + (state.prefs.pickup === "None" ? " selected" : "") + '>None</option>' + days + '</select>' +
+        '<p class="help">We hold your refills for you on this day.</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="card">' +
+      '<p class="kicker">Refill reminders</p>' +
+      '<div class="switchrow"><span class="grow"><span class="sname">Text</span></span>' + freq("freqText","text") +
+        '<button type="button" class="sw" role="switch" aria-checked="' + (state.prefs.text ? "true":"false") + '" data-switch="text" aria-label="Text reminders"></button></div>' +
+      '<div class="switchrow"><span class="grow"><span class="sname">Call</span></span>' + freq("freqCall","call") +
+        '<button type="button" class="sw" role="switch" aria-checked="' + (state.prefs.call ? "true":"false") + '" data-switch="call" aria-label="Call reminders"></button></div>' +
+      '<div class="switchrow"><span class="grow"><span class="sname">Email</span></span>' + freq("freqEmail","email") +
+        '<button type="button" class="sw" role="switch" aria-checked="' + (state.prefs.email ? "true":"false") + '" data-switch="email" aria-label="Email reminders"></button></div>' +
+    '</div>' +
+    '<div class="card">' +
+      switchRow("sync","Medication synchronization", state.prefs.sync) +
+      '<p class="help">We fill all your maintenance medications on the same day.</p>' +
+    '</div>' +
+    '<div class="card">' +
+      '<p class="kicker">How should we reach you?</p>' +
+      '<div class="radios">' +
+        ['Text me','Call me','Email me'].map(function(o){
+          var v = o.replace(" me","");
+          return '<label><input type="radio" name="comm" value="' + v + '"' + (state.prefs.comm === v ? " checked" : "") + ' data-pref-radio="comm"> ' + o + '</label>';
+        }).join("") +
+      '</div>' +
+    '</div>';
+}
+
+function screenAbout(){
+  return '' +
+    '<div class="about card">' +
+      '<p>This is a demonstration prototype showing the customer experience proposed in Pillar S of the S.T.A.R. Plan.</p>' +
+      '<p>All patient names, prescriptions, orders, and point balances are fictional.</p>' +
+      '<p>It is not connected to any pharmacy system and does not store personal information.</p>' +
+      '<p>A production rollout would require pharmacy-system integration, privacy and security review, and applicable regulatory approval.</p>' +
+      '<p class="note">Created by students as a demonstration for a business research competition.</p>' +
+    '</div>';
+}
+
+var TITLES = { home:"Home", rx:"Prescriptions", delivery:"Delivery", club:"StarClub", preferences:"Preferences", about:"About this prototype" };
+var SCREENS = { home:screenHome, rx:screenRx, delivery:screenDelivery, club:screenClub, preferences:screenPreferences, about:screenAbout };
+
+function renderNav(){
+  var rail = NAV.map(function(n){
+    return '<button type="button" data-nav="' + n.id + '" aria-current="' + (current === n.id ? "page" : "false") + '">' + ICON[n.icon] + '<span>' + n.label + '</span></button>';
+  }).join("");
+  document.querySelector(".rail").innerHTML = rail;
+  document.querySelector(".tabbar").innerHTML = rail;
+}
+
+function render(){
+  if (!location.hash) { history.replaceState(null, "", "#/home"); }
+  scrollOffsets[current] = window.scrollY;
+  current = (location.hash.replace("#/", "") || "home");
+  if (!SCREENS[current]) { current = "home"; location.replace("#/home"); }
+  el("screen").innerHTML = SCREENS[current]();
+  el("title").textContent = TITLES[current];
+  renderNav();
+  if (booted) { el("title").focus({ preventScroll: true }); }
+  booted = true;
+  window.scrollTo(0, scrollOffsets[current] || 0);
+}
+
+var toastTimer = null;
+function toast(msg){
+  var t = el("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3000);
+}
+
+var sheetDrug = null;
+function openSheet(id){
+  sheetDrug = id;
+  lastFocused = document.activeElement;
+  var r = RX.filter(function(x){ return x.id === id; })[0];
+  var s = el("sheet");
+  s.innerHTML =
+    '<h2 id="sheetTitle">Confirm refill</h2>' +
+    '<p>Request a refill of ' + r.name + ' (' + r.sub + ')?</p>' +
+    '<div class="actions">' +
+      '<button type="button" class="btn btn-ghost" data-close>Cancel</button>' +
+      '<button type="button" class="btn btn-primary" data-confirm>Confirm refill</button>' +
+    '</div>';
+  el("backdrop").classList.add("open");
+  s.classList.add("open");
+  s.querySelector("[data-confirm]").focus();
+}
+function closeSheet(){
+  el("sheet").classList.remove("open");
+  el("backdrop").classList.remove("open");
+  el("sheet").innerHTML = "";
+  sheetDrug = null;
+  if (lastFocused) { lastFocused.focus(); }
+}
+
+document.addEventListener("click", function(e){
+  var nav = e.target.closest("[data-nav]");
+  if (nav) { location.hash = "#/" + nav.getAttribute("data-nav"); return; }
+
+  var ref = e.target.closest("[data-refill]");
+  if (ref && !ref.disabled) { openSheet(ref.getAttribute("data-refill")); return; }
+
+  var exp = e.target.closest("[data-expand]");
+  if (exp) {
+    var p = el(exp.getAttribute("data-expand"));
+    var open = p.hidden;
+    p.hidden = !open;
+    exp.setAttribute("aria-expanded", open ? "true" : "false");
+    exp.querySelector("[aria-hidden]").textContent = open ? "-" : "+";
+    return;
+  }
+
+  var sw = e.target.closest("[data-switch]");
+  if (sw) {
+    var k = sw.getAttribute("data-switch");
+    state.prefs[k] = !state.prefs[k];
+    sw.setAttribute("aria-checked", state.prefs[k] ? "true" : "false");
+    var fmap = { text: "freqText", call: "freqCall", email: "freqEmail" };
+    if (fmap[k]) {
+      var fsel = document.querySelector('[data-pref="' + fmap[k] + '"]');
+      if (fsel) fsel.disabled = !state.prefs[k];
+    }
+    save();
+    toast("Preference saved");
+    return;
+  }
+
+  var conf = e.target.closest("[data-confirm]");
+  if (conf) {
+    conf.disabled = true;
+    conf.textContent = "Confirming";
+    setTimeout(function(){
+      state.refill[sheetDrug] = true;
+      save();
+      closeSheet();
+      render();
+      toast("Refill requested");
+    }, 500);
+    return;
+  }
+
+  if (e.target.closest("[data-close]")) { closeSheet(); return; }
+});
+
+document.addEventListener("change", function(e){
+  var sel = e.target.closest("[data-pref]");
+  if (sel) { state.prefs[sel.getAttribute("data-pref")] = sel.value; save(); toast("Preference saved"); return; }
+  var rad = e.target.closest("[data-pref-radio]");
+  if (rad) { state.prefs[rad.getAttribute("data-pref-radio")] = rad.value; save(); toast("Preference saved"); }
+});
+
+el("backdrop").addEventListener("click", closeSheet);
+document.addEventListener("keydown", function(e){
+  if (!el("sheet").classList.contains("open")) return;
+  if (e.key === "Escape") { closeSheet(); return; }
+  if (e.key === "Tab") {
+    var f = el("sheet").querySelectorAll("button");
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
